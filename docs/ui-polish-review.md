@@ -24,7 +24,7 @@ Existing tokens, FoundationScreen, PageHeader, shared form controls and four-tab
 - `git diff --check`: passed.
 - Expo SDK 57 Symbols documentation and installed implementation inspected before replacing the FAB glyph.
 - Started Expo web preview at http://localhost:8091. Visually inspected sign-in and account creation in desktop Chrome. No account was created or submitted.
-- Household screens require a signed-in test session; a request to sign in was presented to Ana. No authenticated rendered review or native-device review is claimed.
+- Household screens require a signed-in test session, which was unavailable at this stage. No authenticated rendered review or native-device review is claimed.
 
 ## Next acceptance pass
 
@@ -40,7 +40,7 @@ The Inventory preview exposed a web-specific defect: category choices were a ver
 
 ## Populated 320–390-pixel review
 
-After Ana signed in again, visually verified the corrected Inventory category strip at 390 pixels. Inspected the add form, Shopping empty state and quick-add sheet, Alerts empty state, and reminder editor at 390 pixels; inspected reminder controls, populated Home/Inventory, shopping purchase/transfer sheet, and Settings at 320 pixels. Ana explicitly approved adding labeled UI review items.
+With an authenticated test session, visually verified the corrected Inventory category strip at 390 pixels. Inspected the add form, Shopping empty state and quick-add sheet, Alerts empty state, and reminder editor at 390 pixels; inspected reminder controls, populated Home/Inventory, shopping purchase/transfer sheet, and Settings at 320 pixels. Labeled UI review items were used for this test pass.
 
 Created `UI review — long product name for a shared household` with a printed 7 November 2026 date; verified its Home count, Use First card and Inventory expiry display. Created `UI review — shopping transfer`, marked it purchased, and completed its separate transfer with unknown expiry. Inventory showed two products and Shopping confirmed the transfer. These two labeled inventory records and the purchased shopping record remain in the local test household.
 

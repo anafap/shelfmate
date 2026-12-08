@@ -25,6 +25,48 @@ test('patched minimatch supports legacy callable and modern named APIs', () => {
   expect(minimatch('node_modules/package/index.js', 'src/**/*.tsx')).toBe(false);
 });
 
+test.each(['!secret.txt', '#notes.md', 'x{a,b}'])('escaped filenames match only the literal input: %s', filename => {
+  const escaped = minimatch.escape(filename, { magicalBraces: true });
+  expect(minimatch(filename, escaped)).toBe(true);
+  expect(minimatch('unrelated.txt', escaped)).toBe(false);
+});
+
+test('untrusted minimatch options cannot change later callers matching the same pattern', () => {
+  minimatch('SHELFMATE.TXT', 'shelfmate.txt', JSON.parse('{"__proto__":{"nocase":true}}'));
+  expect(minimatch('SHELFMATE.TXT', 'shelfmate.txt')).toBe(false);
+});
+
+test('patched glob preserves Jest and coverage APIs and literal-root ignore rules', () => {
+  const script = `
+    const assert = require('node:assert/strict');
+    const fs = require('node:fs');
+    const os = require('node:os');
+    const path = require('node:path');
+    const { promisify } = require('node:util');
+    const glob = require('glob');
+    const TestExclude = require('test-exclude');
+    const parent = fs.mkdtempSync(path.join(os.tmpdir(), 'shelfmate-glob-'));
+    (async () => {
+      try {
+        const cwd = path.join(parent, 'root{7,8}');
+        fs.mkdirSync(cwd);
+        fs.writeFileSync(path.join(cwd, 'keep.js'), '');
+        fs.writeFileSync(path.join(cwd, 'skip.js'), '');
+        const options = { cwd, root: cwd, ignore: ['/skip.js'] };
+        assert.deepEqual(glob.sync('*.js', options), ['keep.js']);
+        assert.deepEqual(await glob('*.js', options), ['keep.js']);
+        assert.deepEqual(await glob.glob('*.js', options), ['keep.js']);
+        assert.deepEqual(await promisify(glob)('*.js', options), ['keep.js']);
+        const exclude = new TestExclude({ cwd, exclude: ['skip.js'] });
+        assert.deepEqual(exclude.globSync(), ['keep.js']);
+        assert.deepEqual(await exclude.glob(), ['keep.js']);
+        process.stdout.write('verified');
+      } finally { fs.rmSync(parent, { recursive: true, force: true }); }
+    })().catch(error => { console.error(error); process.exitCode = 1; });
+  `;
+  expect(execFileSync(process.execPath, ['-e', script], { cwd: process.cwd(), timeout: 10000, encoding: 'utf8' })).toBe('verified');
+});
+
 test.each([{}, Object.create(null)])('deepmerge keeps untrusted proto keys from changing the returned prototype', target => {
   const poison = JSON.parse('{"__proto__":{"admin":true},"name":"Milk"}');
   for (const result of [merge(poison, target), merge(target, poison)]) {

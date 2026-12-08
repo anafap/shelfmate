@@ -11,7 +11,7 @@ Keep ShelfMate visually coherent across Home, Inventory, Shopping, Alerts, authe
 
 Read root and mobile `AGENTS.md`, `docs/ui-design.md`, and the screen being changed plus its nearest equivalent. Read `mobile/src/theme/tokens.ts` and the shared components before adding styles. Use current source values rather than copying this skill's snapshots if they change.
 
-The accepted baseline preserves Home and Inventory composition, filters, cards, and floating add actions. Limit changes there to the requested work. `UI-REDESIGN.md` and `docs/screenshots/` contain proposed/illustrative references; their presence alone does not approve a redesign or establish device verification. Explicit new instructions from Ana take precedence over the older baseline. Record an adopted baseline change in `docs/ui-design.md` so later screens follow it.
+The accepted baseline preserves Home and Inventory composition, filters, cards, and floating add actions. Limit changes there to the requested work. `UI-REDESIGN.md` and `docs/screenshots/` contain proposed/illustrative references; their presence alone does not approve a redesign or establish device verification. Explicit new project instructions take precedence over the older baseline. Record an adopted baseline change in `docs/ui-design.md` so later screens follow it.
 
 ## Shared visual language
 

@@ -19,7 +19,7 @@ Focused source review of authentication/session isolation, route navigation, hou
 - `CI=1 npx expo export --platform all --output-dir dist/bug-review-final`: Android, iOS, and web exports passed.
 - `dotnet test backend/ShelfMate.sln --no-restore -m:1`, using the existing `.local/dotnet` runtime, `DOTNET_ROOT`, and configured `SHELFMATE_TEST_CONNECTION`: **61 integration and 13 unit tests passed**, with no skips. The system runtime was too old; the repository-local .NET 10.0.14 runtime completed the run.
 - `git diff --check`: passed.
-- Ana reported that purchasing a shopping item and transferring it through the separate inventory form worked. Existing automated purchase/transfer tests still pass; the transfer protocol was not changed.
+- Manual testing confirmed that purchasing a shopping item and transferring it through the separate inventory form worked. Existing automated purchase/transfer tests still pass; the transfer protocol was not changed.
 
 ## Limits and next acceptance checks
 
@@ -29,7 +29,7 @@ Browser-DOM tests verify focus movement, but a live-browser keyboard/screen-read
 
 ## Manual acceptance handoff
 
-Ana deferred connecting phones, installation, and manual checks until later. No Android devices or booted iOS simulators were found. These checks remain pending, not passed:
+Device installation and manual checks were deferred at this milestone. No Android devices or booted iOS simulators were found. These checks remain pending, not passed:
 
 Updated signed APK built successfully on 2026-11-04 at `.local/artifacts/ShelfMate-internal.apk` (59,349,708 bytes). `apksigner` verified its signature, and its SHA-256 certificate digest matches the previous APK. Package `com.anafap.shelfmate`, ARM64/ARMv7 libraries, the new picker strings, and embedded API `http://192.168.1.3:5050` were verified from the packaged artifact. APK SHA-256: `8b70e60c41c00fe127d78a6ce91eb3db738d5e7bc39fe38c0a12e77c677ed256`. Source commit and verification details are recorded in the ignored `.local/artifacts/ShelfMate-internal.build.json`. Existing uncommitted app configuration was used without committing it. Mobile lint and typecheck passed after native project generation. Installation, live screen-reader/keyboard, and native visual checks remain pending.
 

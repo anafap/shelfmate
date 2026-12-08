@@ -1,6 +1,6 @@
 # UI consistency audit — 2026-11-04
 
-Ana requested the same UI language as Home across all screens and a list of missing areas. This audit covers every current route, unauthenticated entry, inline product details, and Shopping sheets. Findings below are from source inspection; no fresh rendered screen or device acceptance is claimed.
+This audit evaluates UI consistency with Home and identifies remaining gaps across every current route, unauthenticated entry, inline product details, and Shopping sheets. Findings below are from source inspection; no fresh rendered screen or device acceptance is claimed.
 
 ## Findings and corrections
 
